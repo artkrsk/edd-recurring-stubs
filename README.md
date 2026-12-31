@@ -6,10 +6,28 @@ Self-contained (safe to `require_once`), so PHPStan can resolve `EDD_Subscriptio
 
 ## Usage with PHPStan
 
+Install the package, which brings the other stubs with it:
+
+```bash
+composer require --dev arts/edd-recurring-stubs
+```
+
+Add to your `phpstan.neon`:
+
 ```neon
 parameters:
-    bootstrapFiles:
+    scanFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - vendor/arts/easy-digital-downloads-stubs/easy-digital-downloads-stubs.php
         - vendor/arts/edd-recurring-stubs/edd-recurring-stubs.php
+```
+
+Use `scanFiles`, not `bootstrapFiles`: PHPStan runs bootstrap files as PHP, and the EDD Recurring stubs call WordPress functions and extend EDD classes that would have to be loaded first.
+
+Then run PHPStan with a rule level and more memory than PHP's default 128 MB:
+
+```bash
+vendor/bin/phpstan analyse src --level=5 --memory-limit=1G
 ```
 
 ## Regenerating
